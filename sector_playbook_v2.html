@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sector Playbook — CA Rahul Jadhav</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#07090F;
+  --bg2:#0E1220;
+  --bg3:#141929;
+  --bg4:#1C2336;
+  --border:#1F2B42;
+  --border2:#2A3A58;
+  --text:#E8EEFF;
+  --text2:#7A8AAE;
+  --text3:#3D4F70;
+  --green:#00C97A;
+  --green-bg:rgba(0,201,122,0.08);
+  --green-border:rgba(0,201,122,0.2);
+  --gold:#F0B429;
+  --gold-bg:rgba(240,180,41,0.08);
+  --gold-border:rgba(240,180,41,0.2);
+  --blue:#4A9EFF;
+  --blue-bg:rgba(74,158,255,0.08);
+  --blue-border:rgba(74,158,255,0.2);
+  --red:#FF5252;
+  --red-bg:rgba(255,82,82,0.07);
+  --red-border:rgba(255,82,82,0.2);
+  --purple:#A78BFA;
+  --purple-bg:rgba(167,139,250,0.08);
+  --radius:12px;
+  --radius-sm:8px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+
+/* ── HERO ── */
+.hero{padding:32px 20px 0;text-align:center;position:relative}
+.hero::after{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:600px;height:300px;background:radial-gradient(ellipse at 50% 0%,rgba(74,158,255,0.1) 0%,transparent 65%);pointer-events:none}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:6px;background:var(--blue-bg);border:0.5px solid var(--blue-border);border-radius:20px;padding:5px 14px;font-size:11px;font-weight:600;color:var(--blue);letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px}
+.hero-eyebrow span{width:6px;height:6px;background:var(--blue);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.hero-title{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;line-height:1.15;margin-bottom:10px}
+.hero-title .accent{background:linear-gradient(90deg,#4A9EFF,#00C97A);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:13px;color:var(--text2);line-height:1.7;max-width:340px;margin:0 auto 24px}
+
+/* ── SCENARIOS ── */
+.scenarios{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:0 20px;margin-bottom:28px}
+.sc{background:var(--bg3);border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:8px 14px;font-size:11px;color:var(--text2);text-align:center}
+.sc strong{display:block;color:var(--text);font-size:12px;margin-bottom:2px}
+
+/* ── SECTION HEADS ── */
+.sec-head{padding:0 20px;margin-bottom:14px}
+.sec-tag{font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;margin-bottom:5px}
+.sec-tag.green{color:var(--green)}
+.sec-tag.gold{color:var(--gold)}
+.sec-tag.blue{color:var(--blue)}
+.sec-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--text);line-height:1.3}
+
+/* ── PROOF CARDS ── */
+.proof-wrap{padding:0 20px;margin-bottom:28px;display:flex;flex-direction:column;gap:10px}
+.proof-card{background:var(--bg3);border:0.5px solid var(--border);border-radius:var(--radius);padding:14px 16px;display:flex;align-items:center;gap:14px;position:relative;overflow:hidden}
+.proof-card::before{content:'';position:absolute;top:0;right:0;width:60px;height:100%;background:linear-gradient(to left,rgba(0,201,122,0.05),transparent)}
+.pc-icon{font-size:24px;width:44px;height:44px;background:var(--bg4);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pc-body{flex:1;min-width:0}
+.pc-name{font-size:14px;font-weight:600;color:var(--text);margin-bottom:2px}
+.pc-stocks{font-size:11px;color:var(--text2)}
+.pc-right{text-align:right;flex-shrink:0}
+.pc-ret{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--green);line-height:1}
+.pc-period{font-size:10px;color:var(--text3);margin-top:3px}
+
+/* ── BRIDGE ── */
+.bridge{margin:0 20px 28px;background:var(--gold-bg);border:0.5px solid var(--gold-border);border-radius:var(--radius);padding:18px 20px}
+.bridge-label{font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.bridge-text{font-size:13px;color:rgba(240,180,41,0.85);line-height:1.75}
+.bridge-text strong{color:var(--gold);font-size:14px}
+.bridge-formula{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.bf-item{background:rgba(0,0,0,0.3);border:0.5px solid var(--gold-border);border-radius:var(--radius-sm);padding:8px 14px;text-align:center}
+.bf-item .lbl{font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:3px}
+.bf-item .val{font-size:12px;font-weight:600;color:var(--gold)}
+.bf-arrow{font-size:18px;color:var(--text3)}
+
+/* ── TABS ── */
+.tabs-wrap{padding:0 20px;margin-bottom:18px}
+.tabs{display:flex;gap:8px}
+.tab{flex:1;padding:10px 8px;border:0.5px solid var(--border);border-radius:var(--radius-sm);font-size:12px;font-weight:500;cursor:pointer;background:transparent;color:var(--text2);transition:all .2s;font-family:'DM Sans',sans-serif;text-align:center}
+.tab.active.def{background:var(--blue-bg);color:var(--blue);border-color:var(--blue-border)}
+.tab.active.pwr{background:var(--green-bg);color:var(--green);border-color:var(--green-border)}
+.tab.active.phm{background:var(--purple-bg);color:var(--purple);border-color:rgba(167,139,250,0.3)}
+
+/* ── PANEL ── */
+.panel{display:none;padding:0 20px 28px;animation:fadeIn .2s ease}
+.panel.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── METRICS ── */
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+.metric{background:var(--bg3);border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:12px 10px}
+.m-lbl{font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px}
+.m-val{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;line-height:1.2}
+.m-sub{font-size:10px;color:var(--text2);margin-top:3px;line-height:1.4}
+.m-green{color:var(--green)}
+.m-blue{color:var(--blue)}
+.m-purple{color:var(--purple)}
+.m-red{color:var(--red)}
+
+/* ── WHY GRID ── */
+.why-label{font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);margin-bottom:10px}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
+.why-card{background:var(--bg3);border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:14px}
+.wc-icon{font-size:18px;margin-bottom:8px}
+.wc-head{font-size:12px;font-weight:600;color:var(--text);margin-bottom:4px;line-height:1.3}
+.wc-body{font-size:11px;color:var(--text2);line-height:1.6}
+
+/* ── STOCK CARDS ── */
+.stocks-label{font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);margin-bottom:10px}
+.stock-card{background:var(--bg3);border:0.5px solid var(--border);border-radius:var(--radius);padding:14px 16px;margin-bottom:8px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;transition:border-color .15s}
+.stock-card:hover{border-color:var(--border2)}
+.sc-num{font-family:'Syne',sans-serif;font-size:11px;color:var(--text3);padding-top:3px}
+.sc-info .sc-name{font-size:13px;font-weight:600;color:var(--text);margin-bottom:2px}
+.sc-info .sc-ticker{font-size:10px;color:var(--text3)}
+.sc-badge{display:inline-flex;align-items:center;gap:4px;font-size:9px;padding:3px 8px;border-radius:6px;font-weight:600;margin:5px 0 6px;letter-spacing:.04em}
+.gem-badge{display:inline-flex;align-items:center;gap:4px;font-size:9px;padding:3px 8px;border-radius:6px;font-weight:700;margin-left:4px;background:rgba(240,180,41,0.12);color:var(--gold);border:0.5px solid var(--gold-border)}
+.badge-def{background:var(--blue-bg);color:var(--blue);border:0.5px solid var(--blue-border)}
+.badge-pwr{background:var(--green-bg);color:var(--green);border:0.5px solid var(--green-border)}
+.badge-phm{background:var(--purple-bg);color:var(--purple);border:0.5px solid rgba(167,139,250,0.3)}
+.sc-driver{font-size:11px;color:var(--text2);line-height:1.6}
+.sc-right{text-align:right;min-width:72px}
+.sc-ret{font-family:'Syne',sans-serif;font-size:17px;font-weight:800;color:var(--green);line-height:1}
+.sc-cap{font-size:10px;color:var(--text3);margin-top:4px}
+
+/* ── RISK ── */
+.risk-box{background:var(--red-bg);border:0.5px solid var(--red-border);border-radius:var(--radius-sm);padding:14px 16px;margin-top:4px}
+.risk-lbl{font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
+.risk-body{font-size:11px;color:rgba(255,255,255,0.5);line-height:1.7}
+.risk-body strong{color:rgba(255,255,255,0.75)}
+
+/* ── LEGEND ── */
+.legend{display:flex;align-items:center;gap:16px;margin-bottom:14px;flex-wrap:wrap}
+.leg-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text2)}
+.leg-dot{width:8px;height:8px;border-radius:2px}
+
+/* ── CTA ── */
+.cta-section{margin:0 20px 28px}
+.cta-card{background:linear-gradient(135deg,#0d1829,#091423);border:0.5px solid var(--blue-border);border-radius:var(--radius);padding:22px 20px;text-align:center;position:relative;overflow:hidden}
+.cta-card::before{content:'';position:absolute;top:-40px;left:50%;transform:translateX(-50%);width:300px;height:200px;background:radial-gradient(ellipse,rgba(74,158,255,0.1) 0%,transparent 70%);pointer-events:none}
+.cta-eyebrow{font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+.cta-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--text);margin-bottom:6px;line-height:1.3}
+.cta-sub{font-size:12px;color:var(--text2);line-height:1.6;margin-bottom:16px}
+.cta-keyword{display:inline-block;background:var(--blue);color:#fff;font-family:'Syne',sans-row;font-weight:800;font-size:22px;padding:10px 36px;border-radius:var(--radius-sm);letter-spacing:.1em;margin-bottom:14px;box-shadow:0 0 32px rgba(74,158,255,0.3)}
+.cta-includes{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.cta-tag-item{background:var(--bg4);border:0.5px solid var(--border);border-radius:6px;padding:4px 10px;font-size:11px;color:var(--text2)}
+
+/* ── DISCLAIMER ── */
+.disclaimer{margin:0 20px 36px;padding:12px 16px;border:0.5px solid var(--border);border-radius:var(--radius-sm);font-size:10px;color:var(--text3);line-height:1.65}
+
+/* ── DIVIDER ── */
+.divider{border:none;border-top:0.5px solid var(--border);margin:0 20px 24px}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow"><span></span>CA Rahul Jadhav · Live Research</div>
+  <h1 class="hero-title">Next 2-Year<br><span class="accent">Sector Playbook</span></h1>
+  <p class="hero-sub">Sectors whose earnings grow even when Nifty sleeps — backed by government orders, structural demand & global tailwinds</p>
+</div>
+
+<div class="scenarios">
+  <div class="sc"><strong>Scenario A</strong>Nifty flat: 22,000–26,000</div>
+  <div class="sc"><strong>Scenario B</strong>Nifty falls: below 22,000</div>
+  <div class="sc"><strong>Core thesis</strong>Structural beats index</div>
+</div>
+
+<hr class="divider">
+
+<!-- PROOF -->
+<div class="sec-head">
+  <div class="sec-tag green">✅ Step 1 — The Proof Is Already There</div>
+  <div class="sec-title">Last 2 years, Nifty was flat.<br>These 3 sectors quietly gave 100–150%.</div>
+</div>
+
+<div class="proof-wrap">
+  <div class="proof-card">
+    <div class="pc-icon">⚙️</div>
+    <div class="pc-body">
+      <div class="pc-name">Metal Sector</div>
+      <div class="pc-stocks">Tata Steel · JSPL · Hindalco · SAIL</div>
+    </div>
+    <div class="pc-right">
+      <div class="pc-ret">~120%</div>
+      <div class="pc-period">FY23 – FY25</div>
+    </div>
+  </div>
+  <div class="proof-card">
+    <div class="pc-icon">🏦</div>
+    <div class="pc-body">
+      <div class="pc-name">PSU Bank Sector</div>
+      <div class="pc-stocks">SBI · Bank of Baroda · PNB · Canara</div>
+    </div>
+    <div class="pc-right">
+      <div class="pc-ret">~150%</div>
+      <div class="pc-period">FY23 – FY25</div>
+    </div>
+  </div>
+  <div class="proof-card">
+    <div class="pc-icon">🚗</div>
+    <div class="pc-body">
+      <div class="pc-name">Auto Sector</div>
+      <div class="pc-stocks">M&M · Tata Motors · Bajaj Auto · Hero</div>
+    </div>
+    <div class="pc-right">
+      <div class="pc-ret">~130%</div>
+      <div class="pc-period">FY23 – FY25</div>
+    </div>
+  </div>
+</div>
+
+<!-- BRIDGE -->
+<div class="sec-head">
+  <div class="sec-tag gold">🔮 Step 2 — The Pattern Is Repeating</div>
+</div>
+<div class="bridge">
+  <div class="bridge-label">History does not repeat — but it rhymes</div>
+  <p class="bridge-text">
+    <strong>Same flat Nifty. Different sectors. Same 100%+ result.</strong><br><br>
+    In 2023–2025, while Nifty gave ~15% total, Metal, PSU Banks & Auto gave 100–150%. Most retail investors missed it completely.<br><br>
+    In 2025–2027, the same setup is forming — but now in <strong>Defence, Power & Pharma.</strong> Government-backed, structurally growing, and completely independent of what Nifty does next week.
+  </p>
+  <div class="bridge-formula">
+    <div class="bf-item"><div class="lbl">Past (FY23–25)</div><div class="val">Metal · PSU Bank · Auto</div></div>
+    <div class="bf-arrow">→</div>
+    <div class="bf-item"><div class="lbl">Next (FY25–27)</div><div class="val">Defence · Power · Pharma</div></div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- TABS -->
+<div class="sec-head">
+  <div class="sec-tag blue">📊 Step 3 — Deep Sector Analysis</div>
+  <div class="sec-title">Each sector. Every stock. Known + Hidden gems.</div>
+</div>
+
+<div class="legend" style="padding:0 20px;margin-bottom:14px">
+  <div class="leg-item"><div class="leg-dot" style="background:var(--blue)"></div>Known stock — anchor pick</div>
+  <div class="leg-item"><div class="leg-dot" style="background:var(--gold)"></div>💎 Hidden gem — most investors don't know this</div>
+</div>
+
+<div class="tabs-wrap">
+  <div class="tabs">
+    <button class="tab active def" onclick="show('def',this,'def')">🛡️ Defence</button>
+    <button class="tab pwr" onclick="show('pwr',this,'pwr')">⚡ Power</button>
+    <button class="tab phm" onclick="show('phm',this,'phm')">💊 Pharma</button>
+  </div>
+</div>
+
+<!-- ══ DEFENCE ══ -->
+<div id="p-def" class="panel active">
+  <div class="metrics">
+    <div class="metric">
+      <div class="m-lbl">Index</div>
+      <div class="m-val m-blue">Nifty Defence</div>
+      <div class="m-sub">25 stocks · Launched 2023</div>
+    </div>
+    <div class="metric">
+      <div class="m-lbl">YTD 2026 vs Nifty −7%</div>
+      <div class="m-val m-green">+6–30%</div>
+      <div class="m-sub">Outperforming already</div>
+    </div>
+    <div class="metric">
+      <div class="m-lbl">Why recession-proof?</div>
+      <div class="m-val m-green">Govt orders</div>
+      <div class="m-sub">Never stop in recessions</div>
+    </div>
+  </div>
+
+  <div class="why-label">Why Defence outperforms regardless of Nifty</div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="wc-icon">🏛️</div>
+      <div class="wc-head">5–7 year revenue already locked in</div>
+      <div class="wc-body">FY26 saw ₹6.7 lakh crore in project approvals — 4× previous year. HAL, BEL, Mazagon have earnings locked. Nifty can fall 20% — these companies still execute.</div>
+    </div>
+    <div class="why-card">
+      <div class="wc-icon">🌍</div>
+      <div class="wc-head">Every global conflict = India's tailwind</div>
+      <div class="wc-body">India-Pak tensions, US-Iran conflict, Russia-Ukraine — each one accelerates India's defence budget. Export target: ₹50,000 Cr by 2029. Global customers actively qualifying Indian suppliers.</div>
+    </div>
+    <div class="why-card">
+      <div class="wc-icon">🇮🇳</div>
+      <div class="wc-head">350+ items import-banned = captive market</div>
+      <div class="wc-body">Atmanirbhar policy created a captive, price-insensitive government customer. No market cycle can take away a government contract. This revenue is structural, not cyclical.</div>
+    </div>
+    <div class="why-card">
+      <div class="wc-icon">🚁</div>
+      <div class="wc-head">Next wave: drones, missiles, submarines</div>
+      <div class="wc-body">After completing ammunition indigenisation at 91%, ₹2–3 lakh crore opportunity now in drones, aircraft engines, submarines. Operation Sindoor proved Indian-made weapons work — globally.</div>
+    </div>
+  </div>
+
+  <div class="stocks-label">Top Defence Stocks — Known Anchors + Hidden Gems</div>
+
+  <!-- BEL — known -->
+  <div class="stock-card">
+    <div class="sc-num">01</div>
+    <div class="sc-info">
+      <div class="sc-name">BEL — Bharat Electronics</div>
+      <div class="sc-ticker">NSE: BEL · ₹3,05,000 Cr</div>
+      <div><span class="sc-badge badge-def">Defence Electronics</span></div>
+      <div class="sc-driver">Radar, electronic warfare, missile electronics. ₹1 lakh crore order pipeline from Navy & Army modernisation. 45× Dec'27 earnings. Most liquid defence large-cap.</div>
+    </div>
+    <div class="sc-right">
+      <div class="sc-ret">100–130%</div>
+      <div class="sc-cap">Large Cap</div>
+    </div>
+  </div>
+
+  <!-- ZEN TECHNOLOGIES — hidden gem -->
+  <div class="stock-card" style="border-color:rgba(240,180,41,0.25);background:linear-gradient(135deg,var(--bg3),rgba(240,180,41,0.03))">
+    <div class="sc-num">02</div>
+    <div class="sc-info">
+      <div class="sc-name">Zen Technologies</div>
+      <div class="sc-ticker">NSE: ZENTEC · ₹12,800 Cr</div>
+      <div><span class="sc-badge badge-def">Combat Training + Counter-Drone</span><span class="gem-badge">💎 Hidden Gem</span></div>
+      <div class="sc-driver">India's only listed combat simulation & counter-drone company. Supplies Indian Army, paramilitary, state police. 1,577% return in 5 years — still largely unknown to retail investors. Every drone attack in any conflict creates new orders for them.</div>
+    </div>
+    <div class="sc-right">
+      <div class="sc-ret">150–200%</div>
+      <div class="sc-cap">Small-Mid Cap</div>
+    </div>
+  </div>
+
+  <!-- ASTRA MICROWAVE — hidden gem -->
+  <div class="stock-card" style="border-color:rgba(240,180,41,0.25);background:linear-gradient(135deg,var(--bg3),rgba(240,180,41,0.03))">
+    <div class="sc-num">03</div>
+    <div class="sc-info">
+      <div class="sc-name">Astra Microwave Products</div>
+      <div class="sc-ticker">NSE: ASTRAMICRO · ₹8,500 Cr</div>
+      <div><span class="sc-badge badge-def">Radar & RF Systems</span><span class="gem-badge">💎 Hidden Gem</span></div>
+      <div class="sc-driver">Makes the radar & RF subsystems that go inside missiles, aircraft & warships. Nobody buys Astra directly — they supply BEL, HAL, DRDO. India can't make advanced weapons without Astra. Almost zero mainstream analyst coverage.</div>
+    </div>
+    <div class="sc-right">
+      <div class="sc-ret">120–160%</div>
+      <div class="sc-cap">Small Cap</div>
+    </div>
+  </div>
+
+  <!-- IDEAFORGE — hidden gem -->
+  <div class="stock-card" style="border-color:rgba(240,180,41,0.25);background:linear-gradient(135deg,var(--bg3),rgba(240,180,41,0.03))">
+    <div class="sc-num">04</div>
+    <div class="sc-info">
+      <div class="sc-name">Ideaforge Technology</div>
+      <div class="sc-ticker">NSE: IDEAFORGE · ₹1,800 Cr</div>
+      <div><span class="sc-badge badge-def">Military Drones</span><span class="gem-badge">💎 Hidden Gem</span></div>
+      <div class="sc-driver">India's largest military drone maker. Supplies Indian Army, BSF, CRPF. After Operation Sindoor proved drones are the future of warfare, Ideaforge is the only pure-play Indian drone stock. High risk, very high reward.</div>
+    </div>
+    <div class="sc-right">
+      <div class="sc-ret">200%+</div>
+      <div class="sc-cap">Small Cap</div>
+    </div>
+  </div>
+
+  <!-- MAZAGON — known -->
+  <div class="stock-card">
+    <div class="sc-num">05</div>
+    <div class="sc-info">
+      <div class="sc-name">Mazagon Dock Shipbuilders</div>
+      <div class="sc-ticker">NSE: MAZDOCK · ₹93,000 Cr</div>
+      <div><span class="sc-badge badge-def">Naval Shipbuilding</span></div>
+      <div class="sc-driver">India's sole listed submarine builder. 200+ ship Navy modernisation target. Scorpene submarines, P-15B destroyers. Multi-decade order upcycle. Analyst target ₹3,407.</div>
+    </div>
+    <div class="sc-right">
+      <div class="sc-ret">120–150%</div>
+      <div class="sc-cap">Mid Cap</div>
+    </div>
+  </div>
+
+  <div class="risk-box">
+    <div class="risk-lbl">⚠️ Key Risk — Read Before Investing</div>
+    <div class="risk-body">HAL trades at 34× forward earnings, BEL at 45×. Valuations are NOT cheap. If execution delays occur or government capex is cut due to fiscal pressure, stocks could correct 20–30% despite strong fundamentals. Small caps like Ideaforge, Astra carry additional liquidity risk. <strong>Strategy: BEL + Mazagon as anchors. Zen + Astra as high-conviction bets on dips only.</strong></div>
+  </div>
+</div>
+
+<!-- ══ POWER ══ -->
+<div id="p-pwr" class="panel">
+  <div class="metrics">
+    <div class="metric">
+      <div class="m-lbl">Key index</div>
+      <div class="m-val m-green">Nifty Energy</div>
+      <div class="m-sub">NTPC · Power Grid · Tata Power</div>
+    </div>
+    <div class="metric">
+      <div class="m-lbl">YTD 2026 vs Nifty −7%</div>
+      <div class="m-val m-green">+24–37%</div>
+      <div class="m-sub">Already outperforming</div>
+    </div>
+    <div class="metric">
+      <div class="m-lbl">Why recession-proof?</div>
+      <div class="m-val m-green">Demand-inelastic</div>
+      <div class="m-sub">India can't cut electricity demand</div>
+    </div>
+  </div>
+
+  <div class="why-label">Why Power outperforms even if Nifty sleeps for 2 years</div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="wc-icon">🔋</div>
+      <div class="wc-head">India must double power capacity by 2032</div>
+      <div class="wc-body">Peak demand target: 900 GW by 2032 from 445 GW today. Requires ₹40 lakh crore investment. Every power company benefits regardless of the stock market cycle.</div>
+    </div>
+    <div class="why-card">
+      <div class="wc-icon">☀️</div>
+      <div class="wc-head">50% renewable hit — transmission wave next</div>
+      <div class="wc-body">India hit 50% non-fossil capacity in Dec 2025, 5 years early. Investment now shifts to transmission & storage — fresh ₹10–15 lakh crore capex cycle starting now.</div>
+    </div>
+    <div class="why-card">
+      <div class="wc-icon">🏭</div>
+      <div class="wc-head">AI data centres = new premium power demand</div>
+      <div class="wc-body">Global AI data centres moving to India. Each needs 100–500 MW uninterrupted power. Premium-paying captive customers — revenue stream that doesn't exist in sector slowdowns.</div>
+    </div>
+    <div class="why-card">
+      <div class="wc-icon">📉</div>
+      <div class="wc-head">RBI repo at 5.25% — free margin expansion</div>
+      <div class="wc-body">Power is capital-intensive with heavy debt. As RBI cut repo rate to 5.25% in Dec 2025, borrowing costs fall for every power company automatically — margin expansion without doing anything extra.</div>
+    </div>
+  </div>
+
+  <div class="stocks-label">Top Power Stocks — Known Anchors + Hidden Gems</div>
+
+  <!-- NTPC — known -->
+  <div class="stock-card">
+    <div class="sc-num">01</div>
+    <div class="sc-info">
+      <div class="sc-name">NTPC</div>
+      <div class="sc-ticker">NSE: NTPC · ₹3,50,000 Cr</div>
+      <div><span class="sc-badge badge-pwr">Power Generation</span></div>
+      <div class="sc-driver">74 GW capacity. 60 GW renewable target by 2032 via NTPC Green. Safest large-cap power play. 3–4% dividend while you wait. Analyst targets ₹400–440.</div>
+    </div>
+    <div class="sc-right">
+      <div class="sc-ret">80–100%</div>
+      <div class="sc-cap">Large Cap</div>
+    </div>
+  </div>
+
+  <!-- CESC — hidden gem -->
+  <div class="stock-card" style="border-color:rgba(240,180,41,0.25);background:linear-gradient(135deg,var(--bg3),rgba(240,180,41,0.03))">
+    <div class="sc-num">02</div>
+    <div class="sc-info">
+      <div class="sc-name">CESC Limited</div>
+      <div class="sc-ticker">NSE: CESC · ₹17,500 Cr</div>
+      <div><span class="sc-badge badge-pwr">Integrated Utility</span><span class="gem-badge">💎 Hidden Gem</span></div>
+      <div class="sc-driver">Serves entire Kolkata & Howrah — 3.5 million consumers with zero competition. Trades at steep discount vs peers — P/E of just 9× vs sector average 22×. 4.5% dividend yield. Completely ignored by mainstream finance creators. Deep value hiding in plain sight.</div>
+    </div>
+    <div class="sc-right">
+      <div class="sc-ret">120–150%</div>
+      <div class="sc-cap">Mid Cap</div>
+    </div>
+  </div>
+
+  <!-- WAAREE — hidden gem -->
+  <div class="stock-card" style="border-color:rgba(240,180,41,0.25);background:linear-gradient(135deg,var(--bg3),rgba(240,180,41,0.03))">
+    <div class="sc-num">03</div>
+    <div class="sc-info">
+      <div class="sc-name">Waaree Energies</div>
+      <div class="sc-ticker">NSE: WAAREEENER · ₹55,000 Cr</div>
+      <div><span class="sc-badge badge-pwr">Solar Manufacturing</span><span class="gem-badge">💎 Hidden Gem</span></div>
+      <div class="sc-driver">India's largest solar panel manufacturer — not a power generator but a solar equipment maker. Every solar project in India buys from Waaree. US manufacturing plant commissioned in 2025. China+1 solar supply chain shift = massive global export opportunity nobody is talking about.</div>
+    </div>
+    <div class="sc-right">
+      <div class="sc-ret">150–200%</div>
+      <div class="sc-cap">Mid Cap</div>
+    </div>
+  </div>
+
+  <!-- INOX GREEN — hidden gem -->
+  <div class="stock-card" style="border-color:rgba(240,180,41,0.25);background:linear-gradient(135deg,var(--bg3),rgba(240,180,41,0.03))">
+    <div class="sc-num">04</div>
+    <div class="sc-info">
+      <div class="sc-name">Inox Green Energy Services</div>
+      <div class="sc-ticker">NSE: INOXGREEN · ₹3,200 Cr</div>
+      <div><span class="sc-badge badge-pwr">Wind Energy O&M</span><span class="gem-badge">💎 Hidden Gem</span></div>
+      <div class="sc-driver">Pure-play wind energy O&M (Operations & Maintenance) company. Every wind turbine that gets installed in India needs O&M services for 25 years. Annuity-like recurring revenue model. Tiny market cap — almost zero retail awareness. Parent Inox Wind is the tailwind.</div>
+    </div>
+    <div class="sc-right">
+      <div class="sc-ret">200%+</div>
+      <div class="sc-cap">Small Cap</div>
+    </div>
+  </div>
+
+  <!-- JSW ENERGY — known -->
+  <div class="stock-card">
+    <div class="sc-num">05</div>
+    <div class="sc-info">
+      <div class="sc-name">JSW Energy</div>
+      <div class="sc-ticker">NSE: JSWENERGY · ₹75,000 Cr</div>
+      <div><span class="sc-badge badge-pwr">Renewable + Storage</span></div>
+      <div class="sc-driver">Best positioned for pumped hydro storage — govt target 40 GW by 2040. Wind + solar + storage = premium margins. Data centre power supply tie-ups already signed.</div>
+    </div>
+    <div class="sc-right">
+      <div class="sc-ret">120–140%</div>
+      <div class="sc-cap">Mid Cap</div>
+    </div>
+  </div>
+
+  <div class="risk-box">
+    <div class="risk-lbl">⚠️ Key Risk — Read Before Investing</div>
+    <div class="risk-body">Power sector is heavily regulated — any adverse tariff order can dent margins overnight. Waaree is dependent on US solar policy (IRA subsidies). Inox Green is a small-cap with high execution risk. Adani group stocks carry governance risk. <strong>Strategy: NTPC + CESC for safety & income. Waaree + Inox Green for high-conviction growth bets.</strong></div>
+  </div>
+</div>
+
+<!-- ══ PHARMA ══ -->
+<div id="p-phm" class="panel">
+  <div class="metrics">
+    <div class="metric">
+      <div class="m-lbl">Index</div>
+      <div class="m-val m-purple">Nifty Pharma</div>
+      <div class="m-sub">20 stocks · Classic defensive</div>
+    </div>
+    <div class="metric">
+      <div class="m-lbl">2025 performance</div>
+      <div class="m-val m-red">−2 to −4%</div>
+      <div class="m-sub">Lagged → deeply undervalued now</div>
+    </div>
+    <div class="metric">
+      <div class="m-lbl">Opportunity type</div>
+      <div class="m-val m-green">Mean reversion</div>
+      <div class="m-sub">Sector that loses in bull recovers violently</div>
+    </div>
+  </div>
+
+  <div class="why-label">Why Pharma outperforms in a range-bound or falling Nifty</div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="wc-icon">📊</div>
+      <div class="wc-head">2 years of underperformance = spring loaded</div>
+      <div class="wc-body">Nifty Pharma fell 2–4% in 2025 while PSU Banks, Metals, Auto surged 20–30%. Historically, sectors that underperform for 2 years in India revert sharply in the next cycle. The rotation is starting.</div>
+    </div>
+    <div class="why-card">
+      <div class="wc-icon">🇺🇸</div>
+      <div class="wc-head">US generics market — India's ATM machine</div>
+      <div class="wc-body">Indian pharma supplies 40%+ of US generic drug demand. US drug pricing reform pushes hospitals toward generics. This revenue stream grows regardless of Indian market conditions.</div>
+    </div>
+    <div class="why-card">
+      <div class="wc-icon">🏥</div>
+      <div class="wc-head">People don't stop buying medicines in recessions</div>
+      <div class="wc-body">Even if the Indian economy slows, domestic pharma market grows at 9–11% annually driven by lifestyle diseases. Revenue as predictable as utility companies. Nifty level is irrelevant.</div>
+    </div>
+    <div class="why-card">
+      <div class="wc-icon">🔬</div>
+      <div class="wc-head">CDMO = China+1 windfall coming to India</div>
+      <div class="wc-body">Global pharma companies outsourcing drug manufacturing from China to India. $10B+ in CDMO contracts being signed now. This is a multi-year structural shift — not a quarterly story.</div>
+    </div>
+  </div>
+
+  <div class="stocks-label">Top Pharma Stocks — Known Anchors + Hidden Gems</div>
+
+  <!-- CIPLA — known -->
+  <div class="stock-card">
+    <div class="sc-num">01</div>
+    <div class="sc-info">
+      <div class="sc-name">Cipla</div>
+      <div class="sc-ticker">NSE: CIPLA · ₹1,10,000 Cr</div>
+      <div><span class="sc-badge badge-phm">Generics + Specialty</span></div>
+      <div class="sc-driver">US complex generics pipeline — gAdvair, peptides. South Africa + India branded generics growing. Debt-free. USFDA clearance on Goa plant is the key re-rating trigger. Most undervalued large-cap pharma right now.</div>
+    </div>
+    <div class="sc-right">
+      <div class="sc-ret">100–120%</div>
+      <div class="sc-cap">Large Cap</div>
+    </div>
+  </div>
+
+  <!-- GLAND PHARMA — hidden gem -->
+  <div class="stock-card" style="border-color:rgba(240,180,41,0.25);background:linear-gradient(135deg,var(--bg3),rgba(240,180,41,0.03))">
+    <div class="sc-num">02</div>
+    <div class="sc-info">
+      <div class="sc-name">Gland Pharma</div>
+      <div class="sc-ticker">NSE: GLAND · ₹28,000 Cr</div>
+      <div><span class="sc-badge badge-phm">Injectables Specialist</span><span class="gem-badge">💎 Hidden Gem</span></div>
+      <div class="sc-driver">100% focused on injectables — the fastest-growing, highest-margin segment in global pharma. Neither Sun Pharma nor Cipla dominates here. Supplies to 60+ countries. After a painful 2-year earnings reset, recovery is now beginning. Trading at a 50% discount to its 2021 peak valuation.</div>
+    </div>
+    <div class="sc-right">
+      <div class="sc-ret">120–150%</div>
+      <div class="sc-cap">Mid Cap</div>
+    </div>
+  </div>
+
+  <!-- SENORES — hidden gem -->
+  <div class="stock-card" style="border-color:rgba(240,180,41,0.25);background:linear-gradient(135deg,var(--bg3),rgba(240,180,41,0.03))">
+    <div class="sc-num">03</div>
+    <div class="sc-info">
+      <div class="sc-name">Senores Pharmaceuticals</div>
+      <div class="sc-ticker">NSE: SENORES · Small Cap</div>
+      <div><span class="sc-badge badge-phm">CDMO + Complex Generics</span><span class="gem-badge">💎 Hidden Gem</span></div>
+      <div class="sc-driver">Founded 2017. 24 US ANDA approvals. USFDA-approved facility in Atlanta, USA + manufacturing in Ahmedabad. Expanding into sterile injectables & biologics by 2026. Classic under-the-radar CDMO play that almost no retail investor has heard of yet.</div>
+    </div>
+    <div class="sc-right">
+      <div class="sc-ret">200%+</div>
+      <div class="sc-cap">Small Cap</div>
+    </div>
+  </div>
+
+  <!-- WINDLAS BIOTECH — hidden gem -->
+  <div class="stock-card" style="border-color:rgba(240,180,41,0.25);background:linear-gradient(135deg,var(--bg3),rgba(240,180,41,0.03))">
+    <div class="sc-num">04</div>
+    <div class="sc-info">
+      <div class="sc-name">Windlas Biotech</div>
+      <div class="sc-ticker">NSE: WINDLAS · ₹900 Cr</div>
+      <div><span class="sc-badge badge-phm">Domestic CDMO</span><span class="gem-badge">💎 Hidden Gem</span></div>
+      <div class="sc-driver">Pure-play domestic CDMO — manufactures drugs for Sun Pharma, Cipla, Abbott India. The pharma companies you already know outsource manufacturing to Windlas. Tiny market cap, zero analyst coverage, growing 20%+ annually. Hidden beneficiary of every large pharma's success.</div>
+    </div>
+    <div class="sc-right">
+      <div class="sc-ret">150–200%</div>
+      <div class="sc-cap">Small Cap</div>
+    </div>
+  </div>
+
+  <!-- DIVI'S — known -->
+  <div class="stock-card">
+    <div class="sc-num">05</div>
+    <div class="sc-info">
+      <div class="sc-name">Divi's Laboratories</div>
+      <div class="sc-ticker">NSE: DIVISLAB · ₹1,15,000 Cr</div>
+      <div><span class="sc-badge badge-phm">CDMO / API</span></div>
+      <div class="sc-driver">World's largest API manufacturer for several molecules. China+1 CDMO wins accelerating. Kakinada plant commissioned = 30% capacity jump. Best large-cap CDMO play in India.</div>
+    </div>
+    <div class="sc-right">
+      <div class="sc-ret">100–130%</div>
+      <div class="sc-cap">Large Cap</div>
+    </div>
+  </div>
+
+  <div class="risk-box">
+    <div class="risk-lbl">⚠️ Key Risk — Read Before Investing</div>
+    <div class="risk-body">US FDA Warning Letters can wipe 15–20% off pharma stocks overnight — biggest sector-specific risk. Currency risk — stronger rupee hurts export earnings. Small caps like Senores & Windlas have liquidity risk. <strong>Strategy: Cipla + Divi's as anchors. Gland Pharma for recovery play. Senores + Windlas as high-risk high-reward bets with small allocation.</strong></div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- CTA -->
+<div class="cta-section">
+  <div class="cta-card">
+    <div class="cta-eyebrow">Want this full research?</div>
+    <div class="cta-title">Comment one word.<br>I'll DM you everything.</div>
+    <div class="cta-sub">Defence · Power · Pharma · 15 stocks total<br>Known anchors + Hidden gems · Return potential · Risk analysis</div>
+    <div class="cta-keyword">SECTOR</div>
+    <div class="cta-includes">
+      <div class="cta-tag-item">🛡️ 5 Defence stocks</div>
+      <div class="cta-tag-item">⚡ 5 Power stocks</div>
+      <div class="cta-tag-item">💊 5 Pharma stocks</div>
+      <div class="cta-tag-item">💎 9 Hidden gems</div>
+    </div>
+  </div>
+</div>
+
+<div class="disclaimer">⚠️ This is forward-looking educational analysis based on current sector fundamentals, analyst reports and structural themes. Return potential estimates are illustrative — not guaranteed. Investments subject to market risk. Consult a SEBI-registered advisor before investing. — CA Rahul Jadhav · @ca.rahuljadhav</div>
+
+<script>
+function show(id, el, cls) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => { t.classList.remove('active','def','pwr','phm'); });
+  document.getElementById('p-' + id).classList.add('active');
+  el.classList.add('active', cls);
+}
+</script>
+</body>
+</html>
